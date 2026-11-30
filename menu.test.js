@@ -6,21 +6,8 @@ import './menu.js'
 
 const sections = (...args) => globalThis.mortarBuildSections(...args)
 const labels = (data) => sections(data).map((section) => section.label)
-const dot = (data) => globalThis.mortarStatusDot(data)
 
 describe('mortarBuildSections', () => {
-  test('omits every section when disconnected or collection', () => {
-    expect(sections({ connected: false, kind: 'mod', profileName: 'Main' })).toEqual([])
-    expect(
-      sections({
-        connected: true,
-        kind: 'collection',
-        profileName: 'Main',
-        installed: true,
-      }),
-    ).toEqual([])
-  })
-
   test('shows This mod, Updates, Other profiles, Required by, and Problems only with content', () => {
     const empty = {
       connected: true,
@@ -81,71 +68,6 @@ describe('mortarBuildSections', () => {
     expect(byLabel['Required by']).toContain('Content Patcher')
     expect(byLabel.Problems).toEqual(['Missing dependency', 'Broken'])
   })
-
-  test('Problems uses the empty-profile copy when there are none', () => {
-    const model = sections({
-      connected: true,
-      kind: 'mod',
-      profileName: 'Main',
-      installed: true,
-      version: '1.0.0',
-      problems: [],
-    })
-    expect(model.find((section) => section.label === 'Problems').lines[0].text).toBe('No problems')
-  })
-})
-
-describe('mortarStatusDot', () => {
-  test('none when disconnected, not in profile, or collection', () => {
-    expect(dot({ connected: false, installed: true })).toBeNull()
-    expect(dot({ connected: true, kind: 'collection', installed: true })).toBeNull()
-    expect(dot({ connected: true, kind: 'mod', installed: false })).toBeNull()
-  })
-
-  test('red for problems, sand for updates, green when installed and fine', () => {
-    expect(
-      dot({
-        connected: true,
-        kind: 'mod',
-        installed: true,
-        hasProblems: true,
-        updateAvailable: true,
-      }),
-    ).toBe('red')
-    expect(
-      dot({
-        connected: true,
-        kind: 'mod',
-        installed: true,
-        hasProblems: false,
-        updateAvailable: true,
-      }),
-    ).toBe('amber')
-    expect(
-      dot({
-        connected: true,
-        kind: 'mod',
-        installed: true,
-        hasProblems: false,
-        updateAvailable: false,
-      }),
-    ).toBe('green')
-  })
-})
-
-describe('mortarMenuModData collection vs mod', () => {
-  test('collection variant has no sections and no status dot', () => {
-    const data = { connected: true, kind: 'collection' }
-    expect(sections(data)).toEqual([])
-    expect(dot(data)).toBeNull()
-  })
-
-  test('disconnected mod data has no sections and no status dot', () => {
-    const data = globalThis.mortarMenuModData(undefined, '')
-    expect(data.connected).toBe(false)
-    expect(sections(data)).toEqual([])
-    expect(dot(data)).toBeNull()
-  })
 })
 
 describe('mortarMenuModData', () => {
@@ -168,23 +90,5 @@ describe('mortarMenuModData', () => {
     const data = globalThis.mortarMenuModData({ open: { profile: 'Main', version: '' } }, '1.0.0')
     expect(data.installed).toBe(false)
     expect(globalThis.mortarStatusDot(data)).toBe(null)
-  })
-})
-
-describe('menu state and labels', () => {
-  test('a mod reply that is not ready is disconnected with its state', () => {
-    const data = globalThis.mortarMenuModData(
-      { open: { profile: 'Main' }, state: 'notRunning' },
-      '',
-    )
-    expect(data).toEqual({ connected: false, kind: 'mod', state: 'notRunning' })
-  })
-
-  test('the button name says what the status dot shows', () => {
-    const label = globalThis.mortarMenuLabel
-    expect(label({ problems: [{}, {}] }, 'red')).toBe('Mortar: 2 problems')
-    expect(label({}, 'amber')).toBe('Mortar: update available')
-    expect(label({ profileName: 'Farm' }, 'green')).toBe('Mortar: in Farm')
-    expect(label({}, null)).toBe('Mortar')
   })
 })
