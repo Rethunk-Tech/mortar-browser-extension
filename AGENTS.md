@@ -6,4 +6,4 @@ Plain-JS Manifest V3; `bun run build` only packages. Content scripts share one s
 
 Release: bump `version` in `manifest.json`, tag `vX.Y.Z`. A protocol change bumps `protocol` here and in Mortar's `internal/nativehost` together. `release.yml` writes `updates.json` (`gecko.update_url`) and signs the unlisted `.xpi` with `scripts/amo-signed.mjs` (AMO signs each version once). The store dashboards (Chrome, AMO listing, Edge Partner Center) are not scripted; the maintainer pastes the matching `docs/store/` guide plus the release zip.
 
-`bun run gate` runs `lint`, `test`, `webext` and `knip` from `package.json`, each even if an earlier one fails. Lefthook pre-push and CI. `.gate.toml` runs `bun run knip` and the audit-bun vuln gate; gate detects lint, test and webext from `package.json` scripts.
+`bun run gate` runs `lint`, `test`, `webext` and `knip` from `package.json`, each even if an earlier one fails. Lefthook pre-push and CI. `.gate.toml` runs `bun run knip` and the audit-bun vuln gate; gate detects build, lint and test from `package.json` scripts; `webext` runs only in `bun run gate` (CI and pre-push).
