@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-15
+
 ### Fixed
 
 - Nexus: current `/games/<game>/mods/<id>` URLs are recognised, files-tab versions match as whole tokens, Hide filter rows ignore untrusted clicks and each filter has its own removed class, and only the page's own `nxm` links are sent without a click.
