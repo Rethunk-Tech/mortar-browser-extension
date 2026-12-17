@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import * as fc from 'fast-check'
+import { anything, array, assert, constantFrom, integer, property, string } from 'fast-check'
 import './plural.js'
 import './updates.js'
 
@@ -187,27 +187,27 @@ const sourceKeys = Object.keys(sourceNames)
 const mismatchVerdicts = new Set(['', 'mortarOld', 'extensionOld'])
 const mortarProtocolMin = 3
 
-test('mortarSkipSourceLabel never throws and always returns a string', () => {
-  expect(() => {
-    fc.assert(
-      fc.property(fc.anything(), (source) => {
+test('mortarSkipSourceLabel never throws and always returns a string', async () => {
+  await expect(
+    assert(
+      property(anything(), (source) => {
         const label = globalThis.mortarSkipSourceLabel(source)
         return typeof label === 'string'
       }),
-    )
-  }).not.toThrow()
+    ),
+  ).resolves.toBeUndefined()
 })
 
 test('mortarSkipSourceLabel does not throw when toString is not callable', () => {
   expect(globalThis.mortarSkipSourceLabel({ toString: 0 })).toBe('')
 })
 
-test('mortarSkipSourceLabel maps known sources case-insensitively', () => {
-  expect(() => {
-    fc.assert(
-      fc.property(
-        fc.constantFrom(...sourceKeys),
-        fc.array(fc.constantFrom('upper', 'lower'), { minLength: 1, maxLength: 12 }),
+test('mortarSkipSourceLabel maps known sources case-insensitively', async () => {
+  await expect(
+    assert(
+      property(
+        constantFrom(...sourceKeys),
+        array(constantFrom('upper', 'lower'), { minLength: 1, maxLength: 12 }),
         (key, cases) => {
           const input = [...key]
             .map((ch, i) =>
@@ -217,35 +217,35 @@ test('mortarSkipSourceLabel maps known sources case-insensitively', () => {
           return globalThis.mortarSkipSourceLabel(input) === sourceNames[key]
         },
       ),
-    )
-  }).not.toThrow()
+    ),
+  ).resolves.toBeUndefined()
 })
 
-test('mortarSkipSourceLabel returns an unknown source string unchanged', () => {
-  expect(() => {
-    fc.assert(
-      fc.property(fc.string(), (s) => {
+test('mortarSkipSourceLabel returns an unknown source string unchanged', async () => {
+  await expect(
+    assert(
+      property(string(), (s) => {
         const source = `not-a-source:${s}`
         return globalThis.mortarSkipSourceLabel(source) === source
       }),
-    )
-  }).not.toThrow()
+    ),
+  ).resolves.toBeUndefined()
 })
 
-test('mortarProtocolMismatch never throws and returns a known verdict', () => {
-  expect(() => {
-    fc.assert(
-      fc.property(fc.anything(), (reply) =>
+test('mortarProtocolMismatch never throws and returns a known verdict', async () => {
+  await expect(
+    assert(
+      property(anything(), (reply) =>
         mismatchVerdicts.has(globalThis.mortarProtocolMismatch(reply)),
       ),
-    )
-  }).not.toThrow()
+    ),
+  ).resolves.toBeUndefined()
 })
 
-test('mortarProtocolMismatch prefers Mortar protocolError over the numeric protocol', () => {
-  expect(() => {
-    fc.assert(
-      fc.property(fc.anything(), (protocol) => {
+test('mortarProtocolMismatch prefers Mortar protocolError over the numeric protocol', async () => {
+  await expect(
+    assert(
+      property(anything(), (protocol) => {
         const tooOld = globalThis.mortarProtocolMismatch({
           protocol,
           protocolError: 'extensionTooOld',
@@ -256,28 +256,28 @@ test('mortarProtocolMismatch prefers Mortar protocolError over the numeric proto
         })
         return tooOld === 'extensionOld' && tooNew === 'mortarOld'
       }),
-    )
-  }).not.toThrow()
+    ),
+  ).resolves.toBeUndefined()
 })
 
-test('mortarFallbackProtocol never throws and stays in range or zero', () => {
-  expect(() => {
-    fc.assert(
-      fc.property(fc.anything(), fc.integer(), (reply, sent) => {
+test('mortarFallbackProtocol never throws and stays in range or zero', async () => {
+  await expect(
+    assert(
+      property(anything(), integer(), (reply, sent) => {
         const offered = globalThis.mortarFallbackProtocol(reply, sent)
         return (
           offered === 0 ||
           (Number.isInteger(offered) && offered >= mortarProtocolMin && offered < sent)
         )
       }),
-    )
-  }).not.toThrow()
+    ),
+  ).resolves.toBeUndefined()
 })
 
-test('mortarFallbackProtocol is zero unless Mortar offers a still-spoken older protocol', () => {
-  expect(() => {
-    fc.assert(
-      fc.property(fc.anything(), fc.integer(), (reply, sent) => {
+test('mortarFallbackProtocol is zero unless Mortar offers a still-spoken older protocol', async () => {
+  await expect(
+    assert(
+      property(anything(), integer(), (reply, sent) => {
         const offered = globalThis.mortarFallbackProtocol(reply, sent)
         if (offered === 0) {
           return true
@@ -288,6 +288,6 @@ test('mortarFallbackProtocol is zero unless Mortar offers a still-spoken older p
           Number.isInteger(offered)
         )
       }),
-    )
-  }).not.toThrow()
+    ),
+  ).resolves.toBeUndefined()
 })
