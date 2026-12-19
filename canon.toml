@@ -1,3 +1,1 @@
 [deviations]
-"patterns-gitleaks-00001 paths:^manifest\\.json$" = "manifest.json's Chromium public key pins the extension id, not a secret"
-"patterns-gitleaks-00001 regexes:\"key\":" = "manifest.json's Chromium public key pins the extension id, not a secret"
