@@ -1,5 +1,3 @@
 [deviations]
-# Canon's generated-tree allowlist is present; the extra allowlist covers the Chromium
-# public key in manifest.json (the entry allows adding allowlists beneath it).
-"patterns-gitleaks-00001 paths:^manifest\\.json$" = "allowlists add the Chromium public key in manifest.json on top of canon's generated-tree list; that field pins the unpacked extension id and is not a secret"
-"patterns-gitleaks-00001 regexes:\"key\":" = "allowlists add the Chromium public key in manifest.json on top of canon's generated-tree list; that field pins the unpacked extension id and is not a secret"
+"patterns-gitleaks-00001 paths:^manifest\\.json$" = "manifest.json's Chromium public key pins the extension id, not a secret"
+"patterns-gitleaks-00001 regexes:\"key\":" = "manifest.json's Chromium public key pins the extension id, not a secret"
