@@ -12,6 +12,14 @@ paths = [
   '''^tmp/''',
 ]
 
+[[allowlists]]
+description = "Test files hold fixture credentials that are not secrets"
+paths = [
+  '''_test\.go$''',
+  '''\.test\.[cm]?[jt]sx?$''',
+  '''(^|/)testdata/''',
+]
+
 # manifest.json "key" is the extension's public key; it pins the unpacked Chromium id Mortar's native host allows.
 [[allowlists]]
 condition = "AND"
