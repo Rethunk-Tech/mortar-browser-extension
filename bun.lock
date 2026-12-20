@@ -6,6 +6,7 @@
       "name": "mortar-browser-extension",
       "devDependencies": {
         "@biomejs/biome": "2.6.11",
+        "@rethunk/canon": "^0.1.0",
         "fast-check": "^5.0.1",
       },
     },
@@ -32,6 +33,8 @@
     "@biomejs/cli-win32-arm64": ["@biomejs/cli-win32-arm64@2.6.11", "", { "os": "win32", "cpu": "arm64" }, "sha512-Ihg71B52msrK8ioEQFGtnlRl5h0UFqaJCyJ/sbfzm2WgKVyg9oLQjHvDkKIhy+2okRWhwpWxwi485PbhO5wh0g=="],
 
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.6.11", "", { "os": "win32", "cpu": "x64" }, "sha512-437Nx3EftvyX0c6HwOPmtehmgjLR5sROsNEilp7sb+6rUmYPTjItsC6AG+Cuhp/xbgi0deMQ9+lyo1CKvxwHJQ=="],
+
+    "@rethunk/canon": ["@rethunk/canon@0.1.0", "", { "bin": { "canon": "src/cli.ts" } }, "sha512-OlKq0xwrNUvFooMY/zDAS/MCt4QippTGdD3ZZrNXdSWv6IAsPrU5GM6IKYqGYd4bHGjhfBYSwu4g9kWs2OoHQA=="],
 
     "fast-check": ["fast-check@5.0.1", "", { "dependencies": { "pure-rand": "^8.0.0" } }, "sha512-QhqzI5HwDBlYie0+RelgFvb/M8vadSaq23nAGsVU8KDYrVAog+2xMJ7OOLLhQEsCR4hjQ+UMSNMXaBBnKjZ7fA=="],
 
