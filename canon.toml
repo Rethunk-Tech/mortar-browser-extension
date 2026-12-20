@@ -1,1 +1,2 @@
 [deviations]
+"ts-biome-00002 !testdata" = "captured fixture pages, kept verbatim"
