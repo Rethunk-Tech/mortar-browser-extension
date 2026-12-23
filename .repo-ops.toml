@@ -1,0 +1,2 @@
+[verify]
+online_gates = ["build", "gate"]  # bunx downloads web-ext and knip, which the offline pass cannot reach
